@@ -1,5 +1,5 @@
-version=1.1.4
-date=2026-11-22
+version=1.1.5
+date=2026-12-13
 url=https://sfw.us.ci/download
-file=https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.4.exe
-notes=新增MD5校验、文本编码转换、单位换算、系统信息查询、正则测试五个工具，修复切窗口仍响应键盘
+file=https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.5.exe
+notes=新增文本差异比对与MC工具箱，主菜单与工具箱改为边框分组，启动画面换成滑块动画

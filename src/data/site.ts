@@ -26,14 +26,14 @@ export const site = {
 
 	// ★ 要改：当前最新版本号。下载页、更新日志页都会读这个值。
 	//   发新版本时记得同步改这里，同时去 src/content/changelog/ 加一篇日志
-	version: '1.1.4',
+	version: '1.1.5',
 
 	// 版本状态：'正式版' / '测试版' / '预览版'。显示在版本号旁边
 	versionStage: '正式版',
 
 	// 发布日期，格式 YYYY-MM-DD。
 	// 这里用的是 GitHub 上 release 的实际发布日期，保持一致
-	releaseDate: '2026-11-22',
+	releaseDate: '2026-12-13',
 
 	// ★ 要改：网站图标路径。文件放在 public/ 目录下，
 	//   路径写的时候不带 public，比如 public/favicon.svg 就写 /favicon.svg
@@ -65,7 +65,7 @@ export const links = {
 	//   ⚠ 但文件名是写死的：每次发版如果 exe 改了名字（比如带上新版本号），
 	//     这里必须跟着改，否则点击就是 404。
 	download:
-		'https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.4.exe',
+		'https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.5.exe',
 
 	// Releases 列表页，让用户能看历史版本
 	releases: 'https://github.com/z-92jf/SERVICES-FOR-Windows/releases',
@@ -446,6 +446,27 @@ export function releaseDownloadUrl(tag: string, file: string): string {
 //   必须照抄 GitHub 上的实际名字，错一个字符点击就是 404。
 //   建议以后固定一套命名规则，省得每次都要回去核对。
 export const releases: ReleaseItem[] = [
+	{
+		version: '1.1.5',
+		tag: 'v1.1.5',
+		date: '2026-12-13',
+		note: '主菜单与工具箱改为居中边框分组，新增文本差异比对与 MC 工具箱，启动画面换成滑块动画，另修复四项问题',
+		stage: '正式版',
+		assets: [
+			{
+				label: '安装版',
+				file: 'Setup.SERVICES.FOR.Windows.1.1.5.exe',
+				md5: '8b9b11e4b1a3ca304ef2e3dd09949a70',
+				size: '5.40 MB',
+			},
+			{
+				label: '免安装包',
+				file: 'SERVICES.FOR.Wiindows.1.1.5.zip',
+				size: '6.01 MB',
+				md5: 'dbded435108bc422707b88c1736db036',
+			},
+		],
+	},
 	{
 		version: '1.1.4',
 		tag: 'v1.1.4',
