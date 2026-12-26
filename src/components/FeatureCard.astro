@@ -43,6 +43,11 @@ const icons: Record<string, string> = {
 	// 地球：外圆 + 左右两条经线弧 + 赤道
 	earth:
 		'<circle cx="12" cy="12" r="9"/><path d="M12 3a13 13 0 0 0 0 18 13 13 0 0 0 0-18"/><path d="M3 12h18"/>',
+	// 启动器：一个立方体方块
+	launcher:
+		'<path d="M12 2.5 4 7v10l8 4.5 8-4.5V7l-8-4.5Z"/><path d="M4 7l8 4.5L20 7"/><path d="M12 11.5V21.5"/>',
+	// 更多：三个圆点
+	more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
 };
 
 const svgContent = icons[icon] ?? icons.panel;

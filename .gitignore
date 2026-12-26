@@ -8,6 +8,7 @@ node_modules/
 
 # 构建产物：GitHub Actions 会自动构建，不需要提交
 dist/
+dist-preview/
 
 # Astro 自动生成的类型文件
 .astro/

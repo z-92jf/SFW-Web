@@ -19,7 +19,13 @@ export const site = {
 	tagline: '一个为 Windows 服务的快速工具箱',
 
 	// ★ 要改：SEO 描述，会出现在搜索引擎的搜索结果摘要里。建议 80 字以内
-	description: 'SERVICES FOR Windows 是一个为 Windows 系统服务的综合工具，集成账户管理、小游戏大厅、多功能管理器与进制转换等实用功能。',
+	description:
+		'SERVICES FOR Windows 是由加法工作室推出的 Windows 综合服务工具箱，集成时间工具、文件差异比较、MD5 计算等多种实用功能；内置 SFWL启动器，一键启动和下载你的专属MC游戏*；',
+
+	// 简介末尾那个 * 对应的脚注，显示在首页首屏简介正下方。
+	// 没有就留空字符串，页面上整行不渲染。
+	descriptionNote:
+		'*：SFWL启动器仅为用户下载官方MC游戏，“专属”一词只可以辅助用户下载和装配个性化模组。',
 
 	// ★ 要改：搜索引擎关键词，逗号分隔
 	keywords: 'SERVICES FOR Windows, Windows, 工具箱, 官网, 服务, 快捷方式, 进制转换',
@@ -257,6 +263,12 @@ interface FeatureItem {
 
 export const features: FeatureItem[] = [
 	{
+		icon: 'launcher',
+		title: 'SFWL启动器',
+		desc: 'SFWL离线用户直接启动，自动配置Java，联网搜索并在线下载，一键启动MC游戏，小白也能轻松上手；Modrinth模组轻松搭配，让游玩多一份乐趣。',
+		href: null,
+	},
+	{
 		icon: 'account',
 		title: '账户系统',
 		desc: '支持注册、登录与账户管理，数据保存在程序所在目录，换个方式启动也不会丢。',
@@ -298,6 +310,12 @@ export const features: FeatureItem[] = [
 		desc: '程序内置两种语言支持，后续还会增加更多语种，方便不同地区用户使用。',
 		href: null,
 	},
+	{
+		icon: 'more',
+		title: '更多功能等你探索',
+		desc: 'Win工具箱附带更多的功能，快点下载使用吧！',
+		href: null,
+	},
 ];
 
 /* ------------------------------------------------------------
@@ -325,38 +343,35 @@ interface ScreenshotItem {
 
 export const screenshots: ScreenshotItem[] = [
 	{
-		src: '/img/Screen1.png',
-		alt: '程序主菜单',
-		title: '主菜单',
-		desc: '登录、注册、访客进入，或者用「直接进入」只开核心功能 —— 所有入口都收在这一屏。',
+		src: '/img/new-show1.png',
+		alt: 'Minecraft 正式版列表',
+		title: 'SFWL启动器',
+		desc: '提供MC下载、Java补齐、游戏启动、模组装配功能，帮助玩家轻松管理、启动MC游戏。',
 	},
 	{
-		src: '/img/Screen3.png',
-		alt: 'Windows 多功能管理器',
-		title: 'Windows 多功能管理器',
-		desc: '一百项常用系统功能按类别排好，输入编号就能直达，不必再翻半天开始菜单。',
+		src: '/img/new-show2.png',
+		alt: 'Win工具箱主界面',
+		title: 'Win工具箱',
+		desc: '多功能管理器、进制转换、Base64、时间工具、MD5 校验等多种实用功能集成于一屏，清爽干净，功能齐全。',
 	},
 	{
-		src: '/img/Screen2.png',
-		alt: '进制转换工具',
-		title: '进制转换工具',
-		desc: '2 到 36 进制之间任意互转，三个转换方向各有独立入口，输入非法字符会给出提示。',
+		src: '/img/new-show3.png',
+		alt: '设置中心',
+		title: '设置中心',
+		desc: '提供各种自定义设置和语言、用户交互方式，轻松上手和使用。',
 	},
 	{
-		src: '/img/Screen4.png',
-		alt: '游戏大厅',
-		title: '游戏大厅',
-		desc: '贪吃蛇、扫雷、五子棋、飞机大战…… 内置多款小游戏，工作之余随手玩两把。',
+		src: '/img/new-show4.png',
+		alt: '系统信息 - 运行时环境',
+		title: '系统信息查询（Win工具箱内功能）',
+		desc: '提供多种类别的系统查询，涵盖硬件、软件、网络等信息，方便用户了解系统状态。',
 	},
-	// ⚠ 这张 GIF 暂时停用。
-	//   原因是它只有 426×240，放大到页面宽度后会明显发糊，而且体积有 2MB。
-	//   以后换成清晰一些的动图（建议宽度 1200px、体积 500KB 以内）再把注释放开。
-	// {
-	// 	src: '/gif/ctrl.gif',
-	// 	alt: '键盘操作演示',
-	// 	title: '全程键盘操作',
-	// 	desc: '键位提示直接写在界面上，照着按就行；从 1.1.0 起，选择菜单不再需要按回车键。',
-	// },
+	{
+		src: '/img/new-show5.png',
+		alt: '时间工具 - 时钟',
+		title: '时间工具（Win工具箱内功能）',
+		desc: '内置正计时、倒计时、时钟、时间校对等多种实用功能。',
+	},
 ];
 
 /* ------------------------------------------------------------

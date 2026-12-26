@@ -45,7 +45,8 @@ const recentPosts = (
 				</div>
 
 				<h1 class="hero-heading">{site.title}</h1>
-				<p class="hero-desc">{site.description}</p>
+				<p class:list={['hero-desc', { 'has-note': site.descriptionNote }]}>{site.description}</p>
+				{site.descriptionNote && <p class="hero-desc-note">{site.descriptionNote}</p>}
 
 				<div class="hero-actions">
 					<a class="btn btn-primary" href={links.download} data-dl-version={site.version} target="_blank" rel="noopener">
@@ -76,15 +77,11 @@ const recentPosts = (
 		<div class="container">
 			<div class="stat-grid">
 				<div class="stat">
-					<div class="stat-num">100<span class="stat-unit">+</span></div>
-					<div class="stat-label">系统快捷入口</div>
+					<div class="stat-num">10<span class="stat-unit">+</span></div>
+					<div class="stat-label">特色工具</div>
 				</div>
 				<div class="stat">
-					<div class="stat-num">4<span class="stat-unit">大</span></div>
-					<div class="stat-label">功能模块</div>
-				</div>
-				<div class="stat">
-					<div class="stat-num">2<span class="stat-unit">+</span></div>
+					<div class="stat-num">2<span class="stat-unit">种</span></div>
 					<div class="stat-label">语言支持</div>
 				</div>
 				<div class="stat">
@@ -115,62 +112,33 @@ const recentPosts = (
 	</section>
 
 	<!-- ============================================================
-	     ③ 界面预览（轮播）
-	     布局参考 Geek Uninstaller 官网的做法：
-	     上方是一段跟着滑动的文案，中间一张大图，两侧圆形箭头，下方小圆点。
-	     ★ 要改：内容全部在 src/data/site.ts 的 screenshots 数组里，
-	       这个文件不用动。数组为空时整块自动隐藏。
+	     ③ 界面预览（分屏）
+	     每屏一左一右：第 1、3、5 屏图在左、文在右，第 2、4 屏相反。
+	     滚动进入视野时从两侧滑入（脚本只负责加 is-visible）。
+	     ★ 要改：内容全部在 src/data/site.ts 的 screenshots 数组里。
 	     ============================================================ -->
 	{
 		screenshots.length > 0 && (
 			<section class="section section-soft">
 				<div class="container">
-					<div class="gallery" id="gallery">
-						{/* 上方文案：切图时内容会跟着变，所以标题/描述是从 slide 上取的 */}
-						<div class="gallery-head">
-							<h2 class="gallery-title" id="galleryTitle">{screenshots[0].title}</h2>
-							<p class="gallery-desc" id="galleryDesc">{screenshots[0].desc}</p>
-						</div>
-
-						<div class="gallery-stage">
-							<button class="gallery-arrow gallery-prev" type="button" aria-label="上一张">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M15 18l-6-6 6-6" />
-								</svg>
-							</button>
-
-							<div class="gallery-viewport">
-								{/* 所有截图排成一横排躺在这条「轨道」里，
-								    切换时整条轨道左右平移，把目标那一张推到中间。
-								    外层 .gallery-viewport 负责裁剪，所以同一时刻只看得到一张。 */}
-								<div class="gallery-track" id="galleryTrack">
-									{screenshots.map((s, i) => (
-										<figure class="gallery-slide" data-title={s.title} data-desc={s.desc}>
-											{/* 第一张不用懒加载，避免刚进页面时中间是空白的 */}
-											<img src={s.src} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} />
-										</figure>
-									))}
+					<div class="showcase">
+						{screenshots.map((s, i) => (
+							<div class:list={['showcase-row', { 'is-reverse': i % 2 === 1 }]}>
+								<figure class="showcase-media">
+									<img
+										src={s.src}
+										alt={s.alt}
+										width="822"
+										height="428"
+										loading={i === 0 ? 'eager' : 'lazy'}
+									/>
+								</figure>
+								<div class="showcase-copy">
+									<h3 class="showcase-title">{s.title}</h3>
+									<p class="showcase-desc">{s.desc}</p>
 								</div>
 							</div>
-
-							<button class="gallery-arrow gallery-next" type="button" aria-label="下一张">
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-									<path d="M9 6l6 6-6 6" />
-								</svg>
-							</button>
-						</div>
-
-						{/* 下方小圆点：一个圆点对应一张图 */}
-						<div class="gallery-dots">
-							{screenshots.map((s, i) => (
-								<button
-									class:list={['gallery-dot', { 'is-active': i === 0 }]}
-									type="button"
-									data-index={i}
-									aria-label={`第 ${i + 1} 张：${s.title}`}
-								/>
-							))}
-						</div>
+						))}
 					</div>
 				</div>
 			</section>
@@ -291,125 +259,34 @@ const recentPosts = (
 
 <script>
 	// ============================================================
-	// 界面预览轮播
+	// 界面预览：滚动滑入
 	//
-	// 切换方式是「整排横向平移」：所有截图排成一横排躺在 .gallery-track 里，
-	// 靠 translateX(-序号 × 100%) 把目标那一张推到中间 ——
-	// 所以看起来是新图从箭头那一侧平移进来，而不是旧图淡出、新图淡入。
-	//
-	// 节奏由下面两个常量控制，想调直接改这里：
-	const AUTO_MS = 4000; // 自动播放：每 4 秒翻一张
-	const RESUME_MS = 6000; // 用户手动翻过之后，等 6 秒没有新操作再恢复自动播放
-	// 第三个规则是「不在视野里就不翻」，见文件末尾的 IntersectionObserver
+	// 每屏默认偏移 36px 且透明，进入视野后滑回原位并淡入。
+	// 没开 IntersectionObserver 的浏览器、或者系统开了「减少动态效果」
+	// 的，什么都不做 —— 内容本来就看得见。
+	// ============================================================
+	const showcases = document.querySelectorAll('.showcase-row');
 
-	const gallery = document.getElementById('gallery');
-
-	if (gallery) {
-		const track = document.getElementById('galleryTrack');
-		const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
-		const dots = Array.from(gallery.querySelectorAll('.gallery-dot'));
-		const titleEl = document.getElementById('galleryTitle');
-		const descEl = document.getElementById('galleryDesc');
-
-		// 系统里开了「减少动态效果」的用户：不自动播放（平移动画由 CSS 那边关掉）
+	if (showcases.length && 'IntersectionObserver' in window) {
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		let current = 0; // 当前是第几张
-		let autoTimer = 0; // 自动播放的计时器
-		let inView = true; // 轮播是否在可视区域内
-
-		// ---- 切到第 index 张 ----
-		function show(index) {
-			// 首尾循环：在最后一张按「下一张」回到第一张，反过来也一样
-			current = (index + slides.length) % slides.length;
-
-			// 整条轨道往左推 current 个身位（负号 = 往左）。
-			// 每张图正好占满一屏，所以「一个身位」就是 100%。
-			if (track) track.style.transform = `translateX(-${current * 100}%)`;
-
-			dots.forEach((el, i) => el.classList.toggle('is-active', i === current));
-
-			// 上方的文案从当前这张图的 data-title / data-desc 上取。
-			// 用 getAttribute 而不是 dataset，省掉类型断言
-			const active = slides[current];
-			const nextTitle = active.getAttribute('data-title');
-			const nextDesc = active.getAttribute('data-desc');
-			if (titleEl && nextTitle) titleEl.textContent = nextTitle;
-			if (descEl && nextDesc) descEl.textContent = nextDesc;
-		}
-
-		// ---- 自动播放的开关 ----
-		function stopAuto() {
-			window.clearTimeout(autoTimer);
-			autoTimer = 0;
-		}
-
-		function startAuto(delay = AUTO_MS) {
-			stopAuto();
-			// 不在视野里就干脆不排下一个计时器 —— 真正做到「看不见就不动」
-			if (reduceMotion || !inView) return;
-			autoTimer = window.setTimeout(() => {
-				show(current + 1);
-				startAuto(AUTO_MS);
-			}, delay);
-		}
-
-		// 用户自己翻过之后调用。
-		// 注意这里传的是 RESUME_MS 而不是 AUTO_MS：
-		// startAuto 的语义是「等 delay 毫秒后翻下一张，之后回到每 2 秒一张」，
-		// 所以传 5 秒 = 5 秒没有新操作就翻下一张。
-		// 用户在这 5 秒里又点了一次，会因为 startAuto 内部先停表而重新计时。
-		function userTouched() {
-			startAuto(RESUME_MS);
-		}
-
-		// ---- 用户操作：箭头 / 小圆点 ----
-		gallery.querySelector('.gallery-prev')?.addEventListener('click', () => {
-			show(current - 1);
-			userTouched();
-		});
-
-		gallery.querySelector('.gallery-next')?.addEventListener('click', () => {
-			show(current + 1);
-			userTouched();
-		});
-
-		dots.forEach((dot, i) =>
-			dot.addEventListener('click', () => {
-				show(i);
-				userTouched();
-			})
-		);
-
-		// 键盘左右键也能翻页（光标在输入框里时不抢按键）
-		document.addEventListener('keydown', (event) => {
-			const tag = document.activeElement?.tagName;
-			if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-			if (event.key === 'ArrowLeft') {
-				show(current - 1);
-				userTouched();
-			}
-			if (event.key === 'ArrowRight') {
-				show(current + 1);
-				userTouched();
-			}
-		});
-
-		// ---- 只在看得见的时候自动播放 ----
-		// 轮播滚出屏幕（比如用户滚下去看更新日志了）就停掉，滚回来再继续。
-		// 用「露出四分之一」作为判定阈值。
-		if ('IntersectionObserver' in window) {
-			new IntersectionObserver(
+		if (!reduceMotion) {
+			const observer = new IntersectionObserver(
 				(entries) => {
-					inView = entries[0].isIntersecting;
-					if (inView) startAuto(AUTO_MS);
-					else stopAuto();
+					entries.forEach((entry) => {
+						if (!entry.isIntersecting) return;
+						entry.target.classList.add('is-visible');
+						observer.unobserve(entry.target);
+					});
 				},
-				{ threshold: 0.25 }
-			).observe(gallery);
-		} else {
-			// 极老的浏览器没有这个 API，退化成「一直自动播放」
-			startAuto(AUTO_MS);
+				// 露出两成、并且再往下 80px 才开始算进入，避免刚露个边就滑出来
+				{ threshold: 0.2, rootMargin: '0px 0px -80px 0px' }
+			);
+
+			showcases.forEach((row) => {
+				row.classList.add('reveal');
+				observer.observe(row);
+			});
 		}
 	}
 </script>
@@ -457,6 +334,20 @@ const recentPosts = (
 		font-size: 1.05rem;
 	}
 
+	/* 有脚注时简介的下边距收小，把空白留给脚注自己的下边距 */
+	.hero-desc.has-note {
+		margin-bottom: 12px;
+	}
+
+	/* 简介末尾 * 对应的脚注：小字、淡色，跟在简介下面 */
+	.hero-desc-note {
+		max-width: 660px;
+		margin: 0 auto 30px;
+		font-size: 0.8rem;
+		line-height: 1.7;
+		color: var(--text-faint);
+	}
+
 	.hero-actions {
 		display: flex;
 		justify-content: center;
@@ -476,8 +367,8 @@ const recentPosts = (
 		border-bottom: 1px solid var(--border);
 	}
 
-	/* 用 flex 而不是 grid：这一条有 5 项（奇数），换成 grid 的 auto-fit 后，
-	     中等宽度会出现「4+1」—— 最后一项孤零零贴在左边（实测 800px 时偏离中心 291px）。
+	/* 用 flex 而不是 grid：条目数会随内容增减（现在是 4 项），换成 grid 的 auto-fit 后，
+	     中等宽度会出现「3+1」这种不满一行的排布，最后一项孤零零贴在左边。
 	     flex 的 justify-content: center 会让不满一行的末项自动居中，各宽度都不会失衡。 */
 	.stat-grid {
 		display: flex;
@@ -610,71 +501,42 @@ const recentPosts = (
 		color: var(--text-muted);
 	}
 
-	/* ---- ③ 界面预览轮播 ---- */
-	.gallery {
-		max-width: 940px;
+	/* ---- ③ 界面预览（分屏） ---- */
+	.showcase {
+		max-width: 1080px;
 		margin: 0 auto;
+		display: grid;
+		gap: 64px;
 	}
 
-	/* 上方文案。给一个最小高度，免得文案长短不一时页面上下跳动 */
-	.gallery-head {
-		text-align: center;
-		min-height: 92px;
-		margin-bottom: 32px;
-	}
-
-	.gallery-title {
-		margin: 0 0 10px;
-		font-size: 1.5rem;
-	}
-
-	.gallery-desc {
-		max-width: 640px;
-		margin: 0 auto;
-		font-size: 0.96rem;
-		color: var(--text-muted);
-	}
-
-	.gallery-stage {
-		display: flex;
+	/* 左边图占大头（1.3 份），右边文案 0.7 份 */
+	.showcase-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
 		align-items: center;
-		gap: 18px;
+		gap: 48px;
 	}
 
-	/* 裁剪窗口：横向平移时，只让中间那一张露出来。
-	   注意它本身不能带 transform —— 带 transform 的话，
-	   裁剪范围会跟着元素一起移动，滑动时就什么都看不见了。
-	   所以平移的是里面那条 .gallery-track。 */
-	.gallery-viewport {
-		flex: 1;
-		/* ⚠ flex 子项必须显式 min-width:0，否则内容一宽就会把容器顶破 */
-		min-width: 0;
-		overflow: hidden;
+	/* 偶数屏：图在右、文在左，列宽跟着对调 */
+	.showcase-row.is-reverse {
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
 	}
 
-	/* 一整排截图。它自己的宽度只有一屏，但里面塞了 N 张（每张占 100%），
-	   靠 translateX 左右推它 —— 推到第几张就露出第几张。 */
-	.gallery-track {
-		display: flex;
-		/* 矮一点的图垂直居中，上下留白对称；
-		   整条轨道的高度固定为「最高的那张」，所以两侧箭头不会上下跳 */
-		align-items: center;
-		width: 100%;
-		transition: transform 0.55s cubic-bezier(0.33, 0, 0.2, 1);
-		/* 只动 transform，交给 GPU 合成，滑动更顺 */
-		will-change: transform;
+	.showcase-row.is-reverse .showcase-media {
+		order: 2;
 	}
 
-	/* 每一张占满一整屏，谁也不许被压缩（flex-shrink 设成 0）。
-	   padding 是留给图片外阴影的 —— 不加的话，左右两侧的阴影会被
-	   外面的裁剪窗口切掉，看起来像贴着边。 */
-	.gallery-slide {
-		flex: 0 0 100%;
+	.showcase-row.is-reverse .showcase-copy {
+		order: 1;
+	}
+
+	.showcase-media {
 		margin: 0;
-		padding: 0 14px;
+		min-width: 0;
 	}
 
-	.gallery-slide img {
+	.showcase-media img {
+		display: block;
 		width: 100%;
 		height: auto;
 		background: var(--card);
@@ -683,77 +545,95 @@ const recentPosts = (
 		box-shadow: var(--shadow-lg);
 	}
 
-	/* ---- 左右圆形箭头 ---- */
-	.gallery-arrow {
-		display: grid;
-		place-items: center;
-		flex-shrink: 0;
-		width: 44px;
-		height: 44px;
-		padding: 0;
-		border: 1px solid var(--border);
-		border-radius: 50%;
-		background: var(--card);
-		color: var(--text-muted);
-		cursor: pointer;
-		transition: color 0.15s, background 0.15s, border-color 0.15s;
+	.showcase-copy {
+		min-width: 0;
 	}
 
-	.gallery-arrow:hover {
-		color: #fff;
-		background: var(--brand);
-		border-color: var(--brand);
+	/* 标题：粗体、加大、主色蓝 */
+	.showcase-title {
+		margin: 0 0 14px;
+		font-size: 1.6rem;
+		font-weight: 700;
+		line-height: 1.3;
+		color: var(--brand);
+		letter-spacing: 0.01em;
 	}
 
-	/* ---- 下方小圆点 ---- */
-	.gallery-dots {
-		display: flex;
-		justify-content: center;
-		gap: 10px;
-		margin-top: 26px;
+	/* 正文跟主题走：浅色主题是深色字，深色主题是浅色字 */
+	.showcase-desc {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.85;
+		color: var(--text);
 	}
 
-	.gallery-dot {
-		width: 9px;
-		height: 9px;
-		padding: 0;
-		border: none;
-		border-radius: 50%;
-		background: var(--border-strong);
-		cursor: pointer;
-		transition: background 0.2s, transform 0.2s;
+	/* 滚动滑入。.reveal 是脚本加上去的，没有脚本时内容照常显示 */
+	.showcase-row.reveal .showcase-media,
+	.showcase-row.reveal .showcase-copy {
+		opacity: 0;
+		transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	.gallery-dot:hover {
-		background: var(--text-faint);
+	.showcase-row.reveal .showcase-media {
+		transform: translateX(-36px);
 	}
 
-	/* 当前所在的这一张 */
-	.gallery-dot.is-active {
-		background: var(--brand);
-		transform: scale(1.3);
+	.showcase-row.reveal .showcase-copy {
+		transform: translateX(36px);
 	}
 
-	/* 窄屏：箭头收小，别挤占图片宽度 */
-	@media (max-width: 720px) {
-		.gallery-head {
-			min-height: 0;
+	/* 反向那一屏左右互换，滑入方向也跟着反过来 */
+	.showcase-row.reveal.is-reverse .showcase-media {
+		transform: translateX(36px);
+	}
+
+	.showcase-row.reveal.is-reverse .showcase-copy {
+		transform: translateX(-36px);
+	}
+
+	.showcase-row.reveal.is-visible .showcase-media,
+	.showcase-row.reveal.is-visible .showcase-copy {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* 窄屏：一列排下来，图在上、文在下；左右滑改成向上浮 */
+	@media (max-width: 860px) {
+		.showcase {
+			gap: 48px;
 		}
 
-		.gallery-stage {
-			gap: 8px;
+		.showcase-row,
+		.showcase-row.is-reverse {
+			grid-template-columns: 1fr;
+			gap: 18px;
 		}
 
-		.gallery-arrow {
-			width: 34px;
-			height: 34px;
+		.showcase-row.is-reverse .showcase-media,
+		.showcase-row.is-reverse .showcase-copy {
+			order: 0;
+		}
+
+		.showcase-title {
+			font-size: 1.3rem;
+		}
+
+		.showcase-row.reveal .showcase-media,
+		.showcase-row.reveal .showcase-copy,
+		.showcase-row.reveal.is-reverse .showcase-media,
+		.showcase-row.reveal.is-reverse .showcase-copy {
+			transform: translateY(18px);
+		}
+
+		.showcase-row.reveal.is-visible .showcase-media,
+		.showcase-row.reveal.is-visible .showcase-copy {
+			transform: none;
 		}
 	}
 
-	/* 尊重系统的「减少动态效果」设置：
-	   有晕动症的用户会打开这个开关，这时不做平移动画（脚本那边也一并关掉了自动播放） */
 	@media (prefers-reduced-motion: reduce) {
-		.gallery-track {
+		.showcase-row.reveal .showcase-media,
+		.showcase-row.reveal .showcase-copy {
 			transition: none;
 		}
 	}
