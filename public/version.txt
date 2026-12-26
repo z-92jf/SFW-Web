@@ -1,5 +1,5 @@
 version=1.1.5
 date=2026-12-13
 url=https://sfw.us.ci/download
-file=https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.5.exe
+file=https://dl.sfw.us.ci/Setup.SERVICES.FOR.Windows.1.1.5.exe
 notes=新增文本差异比对与MC工具箱，主菜单与工具箱改为边框分组，启动画面换成滑块动画

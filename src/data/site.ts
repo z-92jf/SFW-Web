@@ -63,15 +63,14 @@ export const links = {
 
 	// ★ 要改：直接下载链接（下载页「立即下载」、首页「下载最新版」都读这里）。
 	//
-	//   现在指向的是「最新版 Setup 安装包」的直链 —— 点了直接开始下载，
-	//   不再跳到 GitHub 的 Releases 页面（那个页面在部分网络下加载很慢）。
+	//   ⚠ 2026-12-26 起 GitHub Release 下载入口临时关闭（仓库整理、准备开源），
+	//     这里改走 Cloudflare 全国分发站（dl.sfw.us.ci）。
+	//     重新开放后把这里换回 GitHub 直链（releases/latest/download/...）。
 	//
-	//   releases/latest/download/ 是 GitHub 的固定写法，latest 会自动指向
-	//   最新的正式版，所以将来发新版时这一行不用改。
-	//   ⚠ 但文件名是写死的：每次发版如果 exe 改了名字（比如带上新版本号），
+	//   ⚠ 文件名是写死的：每次发版如果 exe 改了名字（比如带上新版本号），
 	//     这里必须跟着改，否则点击就是 404。
 	download:
-		'https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.1.5.exe',
+		'https://dl.sfw.us.ci/Setup.SERVICES.FOR.Windows.1.1.5.exe',
 
 	// Releases 列表页，让用户能看历史版本
 	releases: 'https://github.com/z-92jf/SERVICES-FOR-Windows/releases',
@@ -441,11 +440,14 @@ const RELEASE_BASE =
 	'https://github.com/z-92jf/SERVICES-FOR-Windows/releases/download';
 
 /**
- * 根据标签和文件名拼出下载直链。
- * 中文标签会自动做 URL 编码，你只管写中文就行。
+ * 拼出某个版本某个文件的下载直链。
+ *
+ * ⚠ 2026-12-26 起 GitHub Release 下载入口临时关闭，历史版本也改走 Cloudflare 镜像：
+ *   镜像站把全部版本平铺在根目录，地址是「域名 + 文件名」，不再带 tag。
+ *   重新开放后改回 `${RELEASE_BASE}/${tag}/${file}`，两个参数就都用上了。
  */
-export function releaseDownloadUrl(tag: string, file: string): string {
-	return `${RELEASE_BASE}/${encodeURIComponent(tag)}/${encodeURIComponent(file)}`;
+export function releaseDownloadUrl(_tag: string, file: string): string {
+	return `${downloadMirror.replace(/\/+$/, '')}/${encodeURIComponent(file)}`;
 }
 
 // ★ 要改：按「从新到旧」排列，最新的放最前面。

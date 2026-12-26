@@ -4,13 +4,15 @@
 // ============================================================
 //
 // 为什么要有这个弹窗：
-//   GitHub 在国内时通时不通，直接点「立即下载」经常卡死或者 404。
-//   所以点按钮时先让用户选一条路：GitHub 官方仓库，或者第三方托管。
+//   除了下载，还把当前文件的 MD5 亮出来，以及统一在这里给统计接口记一次数。
+//   ⚠ 2026-12-26 起 GitHub Release 下载入口临时关闭（仓库整理、准备开源），
+//     弹窗里只剩 Cloudflare 一条通道，GitHub 那张卡先拿掉了。
+//     重新开放后照着注释里原来的写法加回去即可。
 //
 // 怎么工作：
 //   1. 站点上任何带 data-dl-version 的 [a 标签] 被点击时，这段脚本拦下
 //      （阻止默认跳转），读取它的 href 和版本号，弹出窗口
-//   2. 用户在弹窗里选通道，这时候才真正跳转，并给统计接口记一次数
+//   2. 用户点 Cloudflare 通道，这时候才真正跳转，并给统计接口记一次数
 //   3. 没开 JS 的话拦不住，链接照原样直接下载 —— 这是有意保留的降级
 //
 // ★ 要改的地方
@@ -54,22 +56,21 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		</button>
 
 		<header class="dl-head">
-			<h2 class="dl-title" id="dlTitle">请选择合适的下载地址</h2>
+			<h2 class="dl-title" id="dlTitle">从 Cloudflare 全国分发站下载</h2>
 			<p class="dl-sub" id="dlSub">
 				当前版本 v<span id="dlVersion">{site.version}</span> ·
 				<span id="dlKind">{latestExe.endsWith('.zip') ? '免安装包' : '安装程序'}</span>
 			</p>
 		</header>
 
-		<!-- 两条通道：横向并排，窄屏自动变一列 -->
+		<!-- 两条通道：GitHub 那张临时关闭（灰掉、点不了），Cloudflare 正常 -->
 		<div class="dl-channels">
-			<!-- ① GitHub 官方仓库。href 由脚本按实际点击的按钮填，历史版本也能用 -->
+			<!-- GitHub 官方仓库：临时关闭。aria-disabled 让样式和脚本都当它是禁用 -->
 			<a
-				class="dl-card"
+				class="dl-card is-closed"
 				id="dlGithub"
-				href={links.download}
-				target="_blank"
-				rel="noopener"
+				href="#"
+				aria-disabled="true"
 			>
 				<span class="dl-card-head">
 					<span class="dl-card-name">GitHub Release</span>
@@ -82,7 +83,7 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 				</span>
 			</a>
 
-			<!-- ② 第三方托管。地址由脚本拼：镜像域名 + 文件名 -->
+			<!-- Cloudflare：地址由脚本拼：镜像域名 + 文件名 -->
 			<a
 				class="dl-card"
 				id="dlCloudflare"
@@ -102,6 +103,10 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 				</span>
 			</a>
 		</div>
+
+		<p class="dl-note">
+			GitHub Release 下载入口已<a href="/news/2026-12-26-github-release-closed">临时关闭</a>，开放时间另行通知。
+		</p>
 
 		<!-- 文件校验值：默认收起，交互跟 /top 的常见问题一致 -->
 		<details class="dl-md5" id="dlMd5">
@@ -323,11 +328,30 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		color: var(--text-muted);
 	}
 
-	/* 镜像还没部署：整体压暗、不能点，并在名字后面挂个「即将上线」 */
+	/* 禁用态（镜像还没部署 / 入口临时关闭）：整体压暗、鼠标变成禁止符号。
+	   ⚠ 这里不要写 pointer-events: none —— 点下去会穿到遮罩上把弹窗关掉，
+	     改由脚本里的 click 处理器 preventDefault。 */
 	.dl-card[aria-disabled='true'] {
 		opacity: 0.55;
 		cursor: not-allowed;
-		pointer-events: none;
+	}
+
+	/* 临时关闭的通道：整张卡去色，变成灰的 */
+	.dl-card.is-closed {
+		filter: grayscale(1);
+	}
+
+	/* 禁用的卡 hover 不做上浮、不改边框 */
+	.dl-card[aria-disabled='true']:hover {
+		background: var(--dl-accent-soft);
+		border-color: var(--dl-accent-line);
+		box-shadow: none;
+		transform: none;
+	}
+
+	.dl-card[aria-disabled='true']:hover .dl-card-icon {
+		color: var(--dl-accent);
+		transform: none;
 	}
 
 	.dl-card[aria-disabled='true'] .dl-card-name::after {
@@ -341,6 +365,25 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		font-size: 0.7rem;
 		font-weight: 500;
 		vertical-align: 2px;
+	}
+
+	/* 临时关闭的通道写「已关闭」，不写「即将上线」 */
+	.dl-card.is-closed .dl-card-name::after {
+		content: '已关闭';
+	}
+
+	/* 通道下面那行说明（指向关闭公告） */
+	.dl-note {
+		margin: 14px 0 0;
+		font-size: 0.82rem;
+		line-height: 1.65;
+		color: var(--text-faint);
+	}
+
+	.dl-note a {
+		color: var(--dl-accent-strong);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	/* ------------------------------------------------------------
@@ -540,12 +583,9 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 			lastTrigger = link;
 			pendingVersion = version;
 
-			// ① GitHub 通道：直接用触发按钮原来的地址，所以历史版本也对
-			githubCard.setAttribute('href', href);
-
-			// ② Cloudflare 通道：镜像域名 + 同一个文件名
-			//    镜像站上放了【所有版本】的文件，所以历史版本照样能用。
-			//    取不到文件名（理论上不会）或者镜像还没部署时才禁用。
+			// Cloudflare 通道：镜像域名 + 同一个文件名
+			// 镜像站上放了【所有版本】的文件，所以历史版本照样能用。
+			// 取不到文件名（理论上不会）或者镜像还没部署时才禁用。
 			const file = fileNameOf(href);
 			if (MIRROR && file) {
 				cfCard.setAttribute('href', MIRROR.replace(/\/+$/, '') + '/' + encodeURIComponent(file));
@@ -655,7 +695,9 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 			if (typeof reportHit === 'function') reportHit(pendingVersion);
 		};
 
-		githubCard.addEventListener('click', onChannelClick);
+		// GitHub 通道临时关闭：点了不跳转（href 是占位的 #），也不计入统计
+		githubCard?.addEventListener('click', (event) => event.preventDefault());
+
 		cfCard.addEventListener('click', (event) => {
 			if (cfCard.getAttribute('aria-disabled') === 'true') {
 				event.preventDefault();

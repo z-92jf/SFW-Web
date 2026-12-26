@@ -25,7 +25,7 @@ const meta = normalize([d.title, d.author, d.category, d.tags.join(' ')].join(' 
 ---
 
 <article
-	class="news-card"
+	class:list={['news-card', { 'is-pinned': d.pinned }]}
 	data-id={live ? post.id : undefined}
 	data-category={live ? d.category : undefined}
 	data-cat-slug={live ? categorySlug(d.category) : undefined}
@@ -76,6 +76,24 @@ const meta = normalize([d.title, d.author, d.category, d.tags.join(' ')].join(' 
 	.news-card:hover {
 		border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
 		box-shadow: var(--shadow);
+	}
+
+	/* 置顶的文章：一圈黄色高亮边框，在列表里一眼能认出来 */
+	.news-card.is-pinned {
+		border-color: #e6b422;
+		box-shadow: 0 0 0 1px #e6b422;
+	}
+
+	.news-card.is-pinned:hover {
+		border-color: #e6b422;
+		box-shadow: 0 0 0 1px #e6b422, var(--shadow);
+	}
+
+	/* 「置顶」徽标跟着换成黄底，跟边框是一套 */
+	.news-card.is-pinned .card-pin {
+		background: #fdf3d6;
+		border-color: #e6b422;
+		color: #8a6a10;
 	}
 
 	.card-top {

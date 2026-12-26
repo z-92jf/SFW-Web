@@ -5,7 +5,7 @@ author: "z_92jf"
 category: "公告"
 tags: ["更新", "暂缓更新", "通知"]
 summary: "关于SFW产品暂缓更新的通知"
-pinned: true
+pinned: false
 ---
 
 各位用户：
