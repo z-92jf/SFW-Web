@@ -2,22 +2,21 @@
 // ============================================================
 //  许可证（路径 /license）
 //
-//  内容来源：开发者版本\1.1.1\使用说明.md 第 13~57 行「1.我们的许可证」
-//
-//  ⚠ 这是法律文本，措辞【不要随意改动】。
-//    要改的话，先在开发者版本的使用说明.md 里改，再同步到这里，保持两处一致。
-//    这里只做了两件事：把整段文本拆成分节，给每节加上小标题。
+//  1.2.0 起项目改为 GNU GPLv3 开源（旧的非商业许可证已不再适用）。
+//  要点文字照抄 开发者版本\1.2.0\使用说明.md 的「一、开源许可证」；
+//  中文参考译文来自同目录的 LICENSE-CHINESE，英文原文以 LICENSE 为准。
 // ============================================================
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, contact } from '../data/site';
+import { site, contact, links } from '../data/site';
+import licenseChinese from '../data/LICENSE-CHINESE.txt?raw';
 ---
 
-<BaseLayout title="许可证" description={`${site.title} 的许可证条款。`}>
+<BaseLayout title="许可证" description={`${site.title} 的开源许可证：GNU GPLv3。`}>
 	<section class="section">
 		<div class="container">
 			<h1 class="section-title">许可证</h1>
-			<p class="section-subtitle">SERVICES FOR Windows Noncommercial License</p>
+			<p class="section-subtitle">GNU General Public License v3.0</p>
 
 			<!-- 概要卡片 -->
 			<div class="license-card">
@@ -25,7 +24,7 @@ import { site, contact } from '../data/site';
 					<tbody>
 						<tr>
 							<th>名称</th>
-							<td>SERVICES FOR Windows Noncommercial License</td>
+							<td>GNU General Public License v3.0（GPLv3）</td>
 						</tr>
 						<tr>
 							<th>适用版本</th>
@@ -38,127 +37,69 @@ import { site, contact } from '../data/site';
 							<th>许可方</th>
 							<td>z-92jf 加法工作室、张涵钦（网名：z_92jf）</td>
 						</tr>
+						<tr>
+							<th>许可证文件</th>
+							<td>
+								程序根目录与源码仓库根目录的 <code>LICENSE</code>（英文原文，具有法律效力）与
+								<code>LICENSE-CHINESE</code>（中文参考译文）
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
 
 			<!-- ============================================================
-			     正文：以下每一节的文字均照抄原许可证，未作改写
+			     要点：照抄 使用说明.md「一、开源许可证」的概括，措辞未改写
 			     ============================================================ -->
 			<article class="prose license-body">
-				<h2>定义</h2>
+				<h2>一句话概括</h2>
 				<p>
-					本文中的任何「许可方」指本软件的所有者 z-92jf 加法工作室、张涵钦（网名：z_92jf）。
-				</p>
-				<p>
-					本文中的任何「您」和「你」指正在阅读本条款和正在使用本软件、本软件副本的人。
+					您可以自由使用、修改和分发本软件，分发（含修改版）时必须按 GPLv3 提供完整源码并保留许可证声明；软件不提供任何担保。
 				</p>
 
-				<h2>接受条款</h2>
-				<p>
-					若要根据本条款获得任何许可，您必须同意将这些条款作为所有许可的严格义务和条件。
-				</p>
-
-				<h2>版权许可</h2>
-				<p>
-					许可方授予您本软件的版权许可，允许您出于任何允许的目的，进行所有可能会侵犯许可方版权的软件使用行为。但您仅可根据「分发许可」条款分发本软件，并仅可根据「修改与衍生作品许可」条款对本软件进行修改或创作衍生作品。
-				</p>
-
-				<h2>分发许可</h2>
-				<p>
-					许可方额外授予您分发本软件副本的版权许可。您的分发许可涵盖分发经「修改与衍生作品许可」条款允许的修改版软件及衍生作品。
-				</p>
-
-				<h2>通知义务</h2>
-				<p>
-					您必须确保从您处获得本软件任何部分副本的任何人，同时获得本条款副本或上述条款的 URL，以及许可方随软件提供的所有以 © 开头的纯文本通知内容。
-				</p>
-				<p class="license-note">
-					例如：© 2026 z-92jf 加法工作室、张涵钦（网名：z_92jf） All rights reserved.
-				</p>
-				<p class="license-note">
-					注：括号不区分全\半角。
-				</p>
-				<p>
-					以下声明方式同样具有法律效应，您也应当一并提供：
-				</p>
-				<ul class="license-variants">
-					<li>© 2026 z-92jf 加法工作室、z_92jf（张涵钦）</li>
-					<li>© 2026 z-92jf 加法工作室、z_92jf（张涵钦）</li>
-					<li>© 2026 z-92jf 加法工作室、张涵钦（z_92jf）</li>
+				<h2>可以做的事</h2>
+				<ul>
+					<li>任何用途都可以使用本软件，个人、公司、学校都一样，不需要付费或申请授权。</li>
+					<li>可以查看源码、修改源码、自行编译。</li>
+					<li>可以原样分发或分发修改版，可以收费，但要随附本许可证和源码。</li>
 				</ul>
 
-				<h2>修改与衍生作品许可</h2>
+				<h2>需要遵守的事</h2>
+				<ul>
+					<li>分发本软件（或修改版）时，必须同时提供完整的对应源码，采用 GPLv3 授权。</li>
+					<li>不能删除或改动程序里的版权声明、许可证声明。</li>
+					<li>修改后的程序仍然受 GPLv3 约束，不能改成闭源协议再分发。</li>
+				</ul>
+
+				<h2>不承担的责任</h2>
 				<p>
-					许可方额外授予您出于任何允许的目的，对本软件进行修改或创作衍生作品的版权许可。
+					本软件按“现状”提供，不附带任何明示或默示的担保（包括适销性、特定用途适用性等）。
+					因使用本软件产生的任何直接或间接损失，作者与贡献者不承担责任。详见 LICENSE 第 15、16 条。
 				</p>
 
-				<h2>专利许可</h2>
-				<p>
-					许可方授予您本软件的专利许可，涵盖许可方能够许可或后续能够许可的、您使用本软件时可能侵犯的专利权利要求。
-				</p>
-
-				<h2>非商业用途</h2>
-				<p>
-					任何非商业用途均为允许的用途。除非另行说明，本许可证下所有「允许的用途」指无商业目的、无直接或间接盈利的用途。
-				</p>
-
-				<h2>个人使用</h2>
-				<p>
-					出于公共知识研究、实验与测试、个人学习、私人娱乐、爱好项目、业余活动或宗教仪式的个人使用、其他个人非商业活动，且无预期商业应用的，属于允许的用途。
-				</p>
-
-				<h2>非商业组织使用</h2>
-				<p>
-					任何慈善组织、教育机构、公共研究组织、公共安全或卫生组织、环境保护组织或政府机构的使用，无论资金来源或资金产生的义务如何，均属于允许的用途。
-				</p>
-
-				<h2>免责声明</h2>
-				<p>
-					本软件按「现状」提供，不提供任何形式的明示或暗示担保，包括但不限于适销性、特定用途适用性和不侵权的担保。
-				</p>
-				<p>
-					在任何情况下，作者或版权持有人均不对因本软件或本软件的使用或其他交易而引起的、与之相关的或由此产生的任何索赔、损害赔偿或其他责任承担责任，无论是在合同诉讼、侵权诉讼还是其他诉讼中。
-				</p>
-				<p>
-					若您违反本许可证任何条款，本许可证授予您的权利将自动终止。但您依据本许可证从其他主体获得的权利不受影响。
-				</p>
-
-				<!-- ============================================================
-				     下面这一节是【软件专属】的免责声明，
-				     和上面那条许可证自带的「免责声明」不是一回事，别合并。
-
-				     文字照抄自 开发者版本\1.1.1\使用说明.md 里的
-				     「2.特殊说明-免责声明」，只做了两件事：
-				       ① 把整段拆成小段（原文是一整块）
-				       ② 把文末那个 <邮箱> 做成了可点的邮件链接
-				     措辞一个字没动。
-				     ============================================================ -->
-				<h2>软件使用免责声明</h2>
-				<p>
-					SERVICES FOR Windows软件、z-92jf加法工作室、张涵钦(z_92jf)特此附上免责声明，即日起生效。
-				</p>
-				<p>
-					SERVICES FOR Windows软件、z-92jf加法工作室、张涵钦(z_92jf)（以下简称“我们”）对以下问题以及任何其它因为使用我们软件的人或集体的用户（以下简称“用户”）而造成任何心理、物理等上的损失（以下简称“损失”）的问题不承担责任。
-				</p>
-				<ol>
-					<li>已安装SERVICES FOR Windows软件的任何设备的物理、内部损坏、系统损坏，或造成金钱损失的。</li>
-					<li>对任何方面的用户造成损失的。</li>
-					<li>因SERVICES FOR Windows软件以及其它配套程序（以下简称“我们的软件”）的漏洞而造成了任何损失的。</li>
-				</ol>
-				<p>
-					使用我们的软件而造成上述损失以及任何其它损失的，我们一概不负任何责任。如果您对这部分内容有任何异议的，联系
-					{' '}<a href="mailto:Zhq_jf@outlook.com">Zhq_jf@outlook.com</a>。
-				</p>
+				<h2>只在自己电脑上使用</h2>
+				<p>自己使用、自己修改而不对外分发，不需要履行任何额外义务。</p>
 			</article>
+
+			<!-- 中文参考译文：非官方译文，仅供阅读理解 -->
+			<details class="license-full">
+				<summary>中文参考译文（非官方，仅供阅读理解）</summary>
+				<p class="license-note">
+					译文不是自由软件基金会发布的正式文本，不具有法律效力；遇到争议时以 <code>LICENSE</code> 中的英文原文为准。
+				</p>
+				<pre class="license-pre">{licenseChinese}</pre>
+			</details>
 
 			<!-- 底部 -->
 			<div class="license-foot">
+				<p class="license-links">
+					<a class="btn btn-outline btn-sm" href={`${links.github}/blob/main/LICENSE`} target="_blank" rel="noopener">查看英文原文</a>
+					<a class="btn btn-outline btn-sm" href={`${links.github}/blob/main/LICENSE-CHINESE`} target="_blank" rel="noopener">查看中文译文</a>
+				</p>
 				<p class="text-muted">
-					本许可证随软件一同提供。下载或使用本软件即表示您已阅读并同意上述条款。
+					许可证随软件一同提供。下载或使用本软件即表示您已阅读并同意上述条款。
 				</p>
 				{
-					/* 邮箱在 site.ts 里被删掉时，这一整句跟着消失 */
 					contact.report && (
 						<p>
 							如有疑问，可联系 <a href={`mailto:${contact.report}`}>{contact.report}</a>。
@@ -209,26 +150,64 @@ import { site, contact } from '../data/site';
 		color: var(--text-muted);
 	}
 
-	/* 正文按 .prose 排版（定义在全局样式里） */
 	.license-body {
 		padding-bottom: 8px;
 	}
 
 	.license-note {
 		color: var(--text-muted);
-		font-size: 0.94rem;
+		font-size: 0.9rem;
 	}
 
-	/* 三个等价的声明写法，用列表排开更清楚 */
-	.license-variants {
-		padding-left: 1.5em;
+	/* 中文参考译文：默认收起，展开后在自己的框里滚动，不会把页面撑得特别长 */
+	.license-full {
+		max-width: 760px;
+		margin: 40px auto 0;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		overflow: hidden;
 	}
 
-	.license-variants li {
-		font-family: var(--font-mono);
-		font-size: 0.88rem;
+	.license-full summary {
+		padding: 14px 20px;
+		font-size: 0.95rem;
+		font-weight: 500;
+		cursor: pointer;
+		color: var(--text);
+		background: var(--bg-soft);
+	}
+
+	.license-full[open] summary {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.license-full .license-note {
+		margin: 0;
+		padding: 12px 20px 0;
+	}
+
+	.license-pre {
+		margin: 12px 20px 20px;
+		padding: 16px;
+		max-height: 60vh;
+		overflow: auto;
+		background: var(--bg-soft);
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		font-size: 0.82rem;
+		line-height: 1.75;
+		white-space: pre-wrap;
+		word-break: break-word;
 		color: var(--text-muted);
-		margin-bottom: 4px;
+	}
+
+	.license-links {
+		margin: 0 0 16px;
+	}
+
+	.license-links .btn {
+		margin-right: 8px;
+		margin-bottom: 8px;
 	}
 
 	.license-foot {

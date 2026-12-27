@@ -1,5 +1,5 @@
-version=1.1.5
-date=2026-12-13
+version=1.2.0
+date=2026-12-27
 url=https://sfw.us.ci/download
-file=https://dl.sfw.us.ci/Setup.SERVICES.FOR.Windows.1.1.5.exe
-notes=新增文本差异比对与MC工具箱，主菜单与工具箱改为边框分组，启动画面换成滑块动画
+file=https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.2.0.exe
+notes=以GNU GPLv3开源，SFWL启动器扩充（版本隔离/全局设置/Modrinth模组管理），设置中心三层

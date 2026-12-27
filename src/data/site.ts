@@ -32,14 +32,14 @@ export const site = {
 
 	// ★ 要改：当前最新版本号。下载页、更新日志页都会读这个值。
 	//   发新版本时记得同步改这里，同时去 src/content/changelog/ 加一篇日志
-	version: '1.1.5',
+	version: '1.2.0',
 
 	// 版本状态：'正式版' / '测试版' / '预览版'。显示在版本号旁边
 	versionStage: '正式版',
 
 	// 发布日期，格式 YYYY-MM-DD。
 	// 这里用的是 GitHub 上 release 的实际发布日期，保持一致
-	releaseDate: '2026-12-13',
+	releaseDate: '2026-12-27',
 
 	// ★ 要改：网站图标路径。文件放在 public/ 目录下，
 	//   路径写的时候不带 public，比如 public/favicon.svg 就写 /favicon.svg
@@ -70,10 +70,13 @@ export const links = {
 	//   ⚠ 文件名是写死的：每次发版如果 exe 改了名字（比如带上新版本号），
 	//     这里必须跟着改，否则点击就是 404。
 	download:
-		'https://dl.sfw.us.ci/Setup.SERVICES.FOR.Windows.1.1.5.exe',
+		'https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.2.0.exe',
 
 	// Releases 列表页，让用户能看历史版本
 	releases: 'https://github.com/z-92jf/SERVICES-FOR-Windows/releases',
+
+	// Issues 反馈页
+	issues: 'https://github.com/z-92jf/SERVICES-FOR-Windows/issues',
 
 	// ★ 要改：旧版官网（保留着当备份，不需要就删掉这一行）
 	legacySite: 'https://z-92jf.github.io/',
@@ -446,8 +449,8 @@ const RELEASE_BASE =
  *   镜像站把全部版本平铺在根目录，地址是「域名 + 文件名」，不再带 tag。
  *   重新开放后改回 `${RELEASE_BASE}/${tag}/${file}`，两个参数就都用上了。
  */
-export function releaseDownloadUrl(_tag: string, file: string): string {
-	return `${downloadMirror.replace(/\/+$/, '')}/${encodeURIComponent(file)}`;
+export function releaseDownloadUrl(tag: string, file: string): string {
+	return `${RELEASE_BASE}/${encodeURIComponent(tag)}/${encodeURIComponent(file)}`;
 }
 
 // ★ 要改：按「从新到旧」排列，最新的放最前面。
@@ -463,6 +466,27 @@ export function releaseDownloadUrl(_tag: string, file: string): string {
 //   必须照抄 GitHub 上的实际名字，错一个字符点击就是 404。
 //   建议以后固定一套命名规则，省得每次都要回去核对。
 export const releases: ReleaseItem[] = [
+	{
+		version: '1.2.0',
+		tag: 'v1.2.0',
+		date: '2026-12-27',
+		note: '以 GNU GPLv3 开源；MC 工具箱更名为 SFWL 启动器并扩充（版本隔离、全局设置、Modrinth 模组管理、Java 自动下载）；设置中心三层，主菜单精简到 1~6',
+		stage: '正式版',
+		assets: [
+			{
+				label: '安装版',
+				file: 'Setup.SERVICES.FOR.Windows.1.2.0.exe',
+				md5: '729a5deb1fa64518f7cec0a26221f6e0',
+				size: '5.38 MB',
+			},
+			{
+				label: '免安装包',
+				file: 'SERVICES.FOR.Windows.1.2.0.zip',
+				md5: '64ad0a685a0bd9dadbbe12d589ff7c6f',
+				size: '5.79 MB',
+			},
+		],
+	},
 	{
 		version: '1.1.5',
 		tag: 'v1.1.5',

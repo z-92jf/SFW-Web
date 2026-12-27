@@ -5,7 +5,7 @@ author: "小D助手"
 category: "公告"
 tags: ["公告", "GitHub", "下载"]
 summary: "准备开源期间，GitHub 仓库不太稳定，下载链接可能失效。Release 下载入口先关掉，下载统一走 Cloudflare 分发站，恢复时间待定。"
-pinned: true
+pinned: false
 ---
 
 1.1.5 发布之后，下载页的「立即下载」原本默认走 GitHub Release。从今天起，这条路先关掉了。

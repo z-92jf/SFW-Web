@@ -56,7 +56,7 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		</button>
 
 		<header class="dl-head">
-			<h2 class="dl-title" id="dlTitle">从 Cloudflare 全国分发站下载</h2>
+			<h2 class="dl-title" id="dlTitle">请选择合适的下载地址</h2>
 			<p class="dl-sub" id="dlSub">
 				当前版本 v<span id="dlVersion">{site.version}</span> ·
 				<span id="dlKind">{latestExe.endsWith('.zip') ? '免安装包' : '安装程序'}</span>
@@ -67,10 +67,9 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		<div class="dl-channels">
 			<!-- GitHub 官方仓库：临时关闭。aria-disabled 让样式和脚本都当它是禁用 -->
 			<a
-				class="dl-card is-closed"
+				class="dl-card"
 				id="dlGithub"
-				href="#"
-				aria-disabled="true"
+				href={links.download}
 			>
 				<span class="dl-card-head">
 					<span class="dl-card-name">GitHub Release</span>
@@ -103,10 +102,6 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 				</span>
 			</a>
 		</div>
-
-		<p class="dl-note">
-			GitHub Release 下载入口已<a href="/news/2026-12-26-github-release-closed">临时关闭</a>，开放时间另行通知。
-		</p>
 
 		<!-- 文件校验值：默认收起，交互跟 /top 的常见问题一致 -->
 		<details class="dl-md5" id="dlMd5">
@@ -583,6 +578,9 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 			lastTrigger = link;
 			pendingVersion = version;
 
+			// GitHub 通道：直接用触发按钮原来的地址，所以历史版本也对
+			githubCard.setAttribute('href', href);
+
 			// Cloudflare 通道：镜像域名 + 同一个文件名
 			// 镜像站上放了【所有版本】的文件，所以历史版本照样能用。
 			// 取不到文件名（理论上不会）或者镜像还没部署时才禁用。
@@ -695,9 +693,7 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 			if (typeof reportHit === 'function') reportHit(pendingVersion);
 		};
 
-		// GitHub 通道临时关闭：点了不跳转（href 是占位的 #），也不计入统计
-		githubCard?.addEventListener('click', (event) => event.preventDefault());
-
+		githubCard.addEventListener('click', onChannelClick);
 		cfCard.addEventListener('click', (event) => {
 			if (cfCard.getAttribute('aria-disabled') === 'true') {
 				event.preventDefault();
