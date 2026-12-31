@@ -1,5 +1,5 @@
 version=1.2.0
 date=2026-12-27
 url=https://sfw.us.ci/download
-file=https://github.com/z-92jf/SERVICES-FOR-Windows/releases/latest/download/Setup.SERVICES.FOR.Windows.1.2.0.exe
+file=https://dl.sfw.us.ci/Setup.SERVICES.FOR.Windows.1.2.0.exe
 notes=以GNU GPLv3开源，SFWL启动器扩充（版本隔离/全局设置/Modrinth模组管理），设置中心三层
