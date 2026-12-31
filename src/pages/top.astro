@@ -32,7 +32,10 @@ const recentPosts = (
 	.slice(0, 3);
 ---
 
-<BaseLayout title="首页">
+<BaseLayout
+	title="Windows 综合服务工具箱"
+	description="SERVICES FOR Windows 官网：时间工具、文本差异比对、MD5/SHA-256 校验等 10+ 特色工具，内置 SFWL启动器一键下载启动 Minecraft，开源免费。"
+>
 	<!-- ============================================================
 	     ① 首屏
 	     ============================================================ -->
@@ -53,7 +56,7 @@ const recentPosts = (
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 							<path d="M12 3v12M7 11l5 5 5-5M5 21h14" />
 						</svg>
-						下载最新版
+						获取下载
 					</a>
 					<!-- 站内页面，别加 target="_blank"。历史版本页比 GitHub 快得多 -->
 					<a class="btn btn-outline" href="/history">
@@ -89,8 +92,8 @@ const recentPosts = (
 					<div class="stat-label">不联网也能用</div>
 				</div>
 				<div class="stat">
-					<div class="stat-num">免费</div>
-					<div class="stat-label">非商业使用</div>
+					<div class="stat-num">开源免费</div>
+					<div class="stat-label">GPLv3 授权</div>
 				</div>
 			</div>
 		</div>
@@ -250,7 +253,7 @@ const recentPosts = (
 
 			<p class="text-center mt-4">
 				<a class="btn btn-primary btn-lg" href={links.download} data-dl-version={site.version} target="_blank" rel="noopener">
-					下载 v{site.version}
+					获取下载 v{site.version}
 				</a>
 			</p>
 		</div>

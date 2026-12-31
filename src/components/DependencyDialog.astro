@@ -114,7 +114,7 @@ const fileUrl = (file: string) => `${mirror}/${encodeURIComponent(file)}`;
 		<!-- 校验值：默认收起，交互跟下载弹窗、/top 常见问题一致 -->
 		<details class="dep-md5" id="depMd5">
 			<summary>
-				<span>文件MD5值</span>
+				<span>文件校验值</span>
 				<svg class="dep-md5-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="m6 9 6 6 6-6"></path>
 				</svg>
@@ -125,13 +125,14 @@ const fileUrl = (file: string) => `${mirror}/${encodeURIComponent(file)}`;
 						group.files.map((f) => (
 							<p class="dep-md5-row">
 								<span class="dep-md5-name">{f.file}</span>
-								<code>{f.md5}</code>
+								<code>MD5 {f.md5}</code>
+								<code>SHA-256 {f.sha256}</code>
 							</p>
 						))
 					)
 				}
 				<p class="dep-md5-tip">
-					您可以自行在下载后核对文件MD5值以确保文件没有损坏。
+					您可以自行在下载后核对文件校验值以确保文件没有损坏。
 				</p>
 			</div>
 		</details>

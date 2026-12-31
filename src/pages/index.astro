@@ -27,6 +27,9 @@ const latest = (
 
 <!-- showChrome={false}：欢迎页不显示导航栏和页脚 -->
 <BaseLayout showChrome={false} bodyClass="welcome-page">
+	<!-- 没有 JS 时不要把内容藏起来：.reveal 的初始透明只在脚本跑起来后才有意义 -->
+	<noscript><style is:inline>.reveal{opacity:1;transform:none}</style></noscript>
+
 	<!-- ============================================================
 	     第一屏：产品名 + 一句话简介
 	     ============================================================ -->
@@ -133,7 +136,7 @@ const latest = (
 			<div class="final-actions reveal">
 				<a class="btn btn-primary btn-lg" href="/top">进入官网</a>
 				<a class="btn btn-outline" href={links.download} data-dl-version={site.version} target="_blank" rel="noopener">
-					直接下载 v{site.version}
+					获取下载 v{site.version}
 				</a>
 			</div>
 

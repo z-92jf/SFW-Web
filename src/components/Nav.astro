@@ -40,9 +40,9 @@ const currentPath = Astro.url.pathname;
 			}
 		</nav>
 
-		<!-- ③ 右：立即下载 → 深浅色切换 → 移动端汉堡按钮。
+		<!-- ③ 右：获取下载 → 深浅色切换 → 移动端汉堡按钮。
 		     顺序按「动作在最前、工具在后面」排：
-		     立即下载（最常用的动作）→ 主题切换（设置类，放最后）。
+		     获取下载（最常用的动作）→ 主题切换（设置类，放最后）。
 		     ★ 想换顺序：直接把下面这两个元素上下挪动即可，CSS 不用动。 -->
 		<div class="nav-right">
 			<a
@@ -52,7 +52,7 @@ const currentPath = Astro.url.pathname;
 				target="_blank"
 				rel="noopener"
 			>
-				立即下载
+				获取下载
 			</a>
 
 			<!-- GitHub 仓库（16×16 octicon），和主题切换共用 .nav-icon-btn -->
@@ -188,7 +188,7 @@ const currentPath = Astro.url.pathname;
 		gap: 4px;
 	}
 
-	/* ---- ③ 右：立即下载按钮 + 汉堡按钮 ---- */
+	/* ---- ③ 右：获取下载按钮 + 汉堡按钮 ---- */
 	.nav-right {
 		justify-self: end;
 		display: flex;

@@ -106,7 +106,7 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 		<!-- 文件校验值：默认收起，交互跟 /top 的常见问题一致 -->
 		<details class="dl-md5" id="dlMd5">
 			<summary>
-				<span>文件MD5值</span>
+				<span>文件校验值</span>
 				<svg class="dl-md5-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="m6 9 6 6 6-6"></path>
 				</svg>
@@ -122,13 +122,19 @@ const isZip = (file: string) => /\.zip$/i.test(file);
 					releases.map((r) => (
 						<div class="dl-md5-set" data-md5-version={r.version} hidden>
 							{r.assets.map((a) => (
-								<p class="dl-md5-row">
-									{isZip(a.file) ? '免安装包MD5值：' : '安装程序MD5值：'}
-									<code>{a.md5 || '待补充'}</code>
-								</p>
+								<>
+									<p class="dl-md5-row">
+										{isZip(a.file) ? '免安装包MD5值：' : '安装程序MD5值：'}
+										<code>{a.md5 || '待补充'}</code>
+									</p>
+									<p class="dl-md5-row">
+										{isZip(a.file) ? '免安装包SHA-256：' : '安装程序SHA-256：'}
+										<code>{a.sha256 || '待补充'}</code>
+									</p>
+								</>
 							))}
 							<p class="dl-md5-tip">
-								您可以自行在下载后核对文件MD5值以确保文件没有损坏。
+								您可以自行在下载后核对文件校验值以确保文件没有损坏。
 							</p>
 						</div>
 					))

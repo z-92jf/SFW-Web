@@ -6,6 +6,7 @@
 // ============================================================
 
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
 	// ★★★ 要改：你的站点根地址 ★★★
@@ -14,6 +15,11 @@ export default defineConfig({
 	// 如果以后换了自定义域名（比如 https://servicesforwindows.p8.ink），
 	// 把这一行改成那个域名即可。
 	site: 'https://sfw.us.ci',
+
+	// 站点地图：构建时自动生成 sitemap-index.xml / sitemap-0.xml，
+	// 列出的就是 dist 里所有页面（含新闻、更新日志、分类归档）。
+	// robots.txt 里有对应的 Sitemap 声明。
+	integrations: [sitemap()],
 
 	// ★ 注意：这里【故意没有】配置 base。
 	// base 只在「项目站」才需要——也就是仓库名叫 my-site、访问地址是
